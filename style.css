@@ -1782,3 +1782,37 @@ body.glow-red .bot-week-btn:hover { color: #ffffff; }
   0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
   40% { transform: scale(1); opacity: 1; }
 }
+
+/* ==========================================================================
+   FIX: SCROLL EN EL MODAL DE SEMANA (cuando hay muchas actividades)
+   ========================================================================== */
+.week-modal-card {
+  max-height: 90vh;          /* nunca más alto que la pantalla */
+  overflow: hidden;          /* la tarjeta no scrollea, solo el cuerpo */
+}
+
+.week-modal-header {
+  flex-shrink: 0;            /* el título y la X quedan fijos arriba */
+}
+
+.week-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;             /* necesario para que el scroll funcione dentro de flex */
+  overflow-y: auto;          /* aquí aparece el scroll */
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Barra de scroll estilo neón (sigue el tema azul/rojo) */
+.week-modal-body::-webkit-scrollbar { width: 8px; }
+.week-modal-body::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); border-radius: 8px; }
+.week-modal-body::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 8px;
+  box-shadow: 0 0 6px var(--primary-color);
+}
+.week-modal-body { scrollbar-width: thin; scrollbar-color: var(--primary-color) rgba(0, 0, 0, 0.3); }
+
+/* Los cuadros de actividad no se aplastan al scrollear */
+.week-modal-body > * { flex-shrink: 0; }
