@@ -1,0 +1,8 @@
+{
+  "name": "Portafolio - Base de Datos II",
+  "description": "Portafolio Estudiantil de Base de Datos II - Universidad Peruana Los Andes",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
